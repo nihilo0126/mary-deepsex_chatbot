@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSex TRPG Chatbot System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dice-d20 me-2"></i>
+                DeepSex TRPG System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="nav-sessions">
+                            <i class="fas fa-gamepad me-1"></i>會話管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-characters">
+                            <i class="fas fa-users me-1"></i>角色管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-scenes">
+                            <i class="fas fa-map me-1"></i>場景設定
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <span class="navbar-text me-3">
+                        <i class="fas fa-circle text-success me-1"></i>
+                        <span id="system-status">系統正常</span>
+                    </span>
+                    <button class="btn btn-outline-light btn-sm me-2" id="btn-theme-toggle">
+                        <i class="fas fa-moon me-1"></i>深色主題
+                    </button>
+                    <button class="btn btn-outline-light btn-sm" id="btn-system-status">
+                        <i class="fas fa-cog me-1"></i>系統狀態
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區域 -->
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- 左側面板 -->
+            <div class="col-lg-3 col-md-4">
+                <!-- 會話列表 -->
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-list me-1"></i>遊戲會話
+                        </h6>
+                        <button class="btn btn-primary btn-sm" id="btn-new-session">
+                            <i class="fas fa-plus me-1"></i>新建
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="sessions-list" class="list-group list-group-flush">
+                            <!-- 會話列表將在這裡動態生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色列表 -->
+                <div class="card mb-3" id="characters-panel" style="display: none;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-users me-1"></i>參與角色
+                        </h6>
+                        <button class="btn btn-success btn-sm" id="btn-add-character">
+                            <i class="fas fa-user-plus me-1"></i>添加
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="characters-list" class="list-group list-group-flush">
+                            <!-- 角色列表將在這裡動態生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 場景面板 -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-map me-2"></i>場景管理
+                        </h5>
+                        <button class="btn btn-primary btn-sm" onclick="app.showEditSceneModal()">
+                            <i class="fas fa-plus me-1"></i>新增場景
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- 場景選擇器 -->
+                        <div class="mb-3">
+                            <label for="scene-selector" class="form-label">選擇場景</label>
+                            <select class="form-select" id="scene-selector" onchange="app.selectScene(this.value)">
+                                <option value="">選擇場景...</option>
+                            </select>
+                        </div>
+                        
+                        <!-- 場景列表 -->
+                        <div id="scenes-list">
+                            <!-- 場景列表將在這裡顯示 -->
+                        </div>
+                        
+                        <!-- 當前場景顯示 -->
+                        <div id="current-scene-display">
+                            <!-- 當前場景詳細資訊將在這裡顯示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側主要區域 -->
+            <div class="col-lg-9 col-md-8">
+                <!-- 會話資訊 -->
+                <div class="card mb-3" id="session-info" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0" id="session-name">會話名稱</h5>
+                        <small class="text-muted" id="session-description">會話描述</small>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>創建時間:</strong> <span id="session-created"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>最後活動:</strong> <span id="session-last-activity"></span>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <strong>角色數量:</strong> <span id="session-character-count">0</span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>當前回合:</strong> <span id="session-turn">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 對話區域 -->
+                <div class="card mb-3" id="chat-panel" style="display: none;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-comments me-1"></i>遊戲對話
+                        </h6>
+                        <div>
+                            <button class="btn btn-warning btn-sm me-2" id="btn-generate-summary">
+                                <i class="fas fa-brain me-1"></i>生成摘要
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="btn-export-session">
+                                <i class="fas fa-download me-1"></i>匯出
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="chat-messages" class="chat-messages">
+                            <!-- 對話訊息將在這裡顯示 -->
+                        </div>
+                        <div class="chat-input mt-3">
+                            <div class="input-group">
+                                <select class="form-select" id="character-select" style="max-width: 150px;">
+                                    <option value="">選擇角色</option>
+                                </select>
+                                <input type="text" class="form-control" id="message-input" 
+                                       placeholder="輸入你的行動或對話...">
+                                <button class="btn btn-primary" id="btn-send-message">
+                                    <i class="fas fa-paper-plane me-1"></i>發送
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI 建議動作 -->
+                <div class="card mb-3" id="suggested-actions-panel" style="display: none;">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-lightbulb me-1"></i>AI 建議動作
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="suggested-actions">
+                            <!-- AI 建議動作將在這裡顯示 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 記憶摘要 -->
+                <div class="card mb-3" id="summaries-panel" style="display: none;">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-brain me-1"></i>記憶摘要
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="summaries-list">
+                            <!-- 記憶摘要將在這裡顯示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模態框 -->
+    <!-- 新建會話模態框 -->
+    <div class="modal fade" id="newSessionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">新建遊戲會話</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="new-session-form">
+                        <div class="mb-3">
+                            <label for="session-name-input" class="form-label">會話名稱</label>
+                            <input type="text" class="form-control" id="session-name-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="session-description-input" class="form-label">會話描述</label>
+                            <textarea class="form-control" id="session-description-input" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btn-create-session">創建</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加角色模態框 -->
+    <div class="modal fade" id="addCharacterModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">添加角色</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-character-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="char-name" class="form-label">角色名稱</label>
+                                    <input type="text" class="form-control" id="char-name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="char-class" class="form-label">職業</label>
+                                    <select class="form-select" id="char-class" required>
+                                        <option value="">選擇職業</option>
+                                        <option value="warrior">戰士</option>
+                                        <option value="mage">法師</option>
+                                        <option value="rogue">盜賊</option>
+                                        <option value="cleric">牧師</option>
+                                        <option value="ranger">遊俠</option>
+                                        <option value="paladin">聖騎士</option>
+                                        <option value="warlock">術士</option>
+                                        <option value="druid">德魯伊</option>
+                                        <option value="monk">武僧</option>
+                                        <option value="bard">吟遊詩人</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="char-gender" class="form-label">性別</label>
+                                    <input type="text" class="form-control" id="char-gender" placeholder="請輸入性別">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="char-level" class="form-label">等級</label>
+                                    <input type="number" class="form-control" id="char-level" min="1" max="100" value="1">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="char-background" class="form-label">背景故事</label>
+                                    <textarea class="form-control" id="char-background" rows="3"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="char-personality" class="form-label">性格特點</label>
+                                    <textarea class="form-control" id="char-personality" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="char-appearance" class="form-label">外觀描述</label>
+                            <textarea class="form-control" id="char-appearance" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btn-create-character">創建</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 編輯場景模態框 -->
+    <div class="modal fade" id="editSceneModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="scene-modal-title">新增場景</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-scene-form">
+                        <div class="mb-3">
+                            <label for="scene-name" class="form-label">場景名稱</label>
+                            <input type="text" class="form-control" id="scene-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scene-description" class="form-label">場景描述</label>
+                            <textarea class="form-control" id="scene-description" rows="3" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="scene-location" class="form-label">地理位置</label>
+                                    <input type="text" class="form-control" id="scene-location">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="scene-time" class="form-label">時間背景</label>
+                                    <input type="text" class="form-control" id="scene-time">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="scene-atmosphere" class="form-label">氛圍描述</label>
+                            <textarea class="form-control" id="scene-atmosphere" rows="2"></textarea>
+                        </div>
+                        
+                        <!-- NPC管理 -->
+                        <div class="mb-3">
+                            <label class="form-label">場景NPC</label>
+                            <div id="scene-npcs-list" class="mb-2">
+                                <!-- NPC列表將在這裡顯示 -->
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="scene-npc-input" placeholder="輸入NPC名稱">
+                                <button class="btn btn-outline-secondary" type="button" id="btn-add-npc">
+                                    <i class="fas fa-plus"></i> 添加
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 物品管理 -->
+                        <div class="mb-3">
+                            <label class="form-label">場景物品</label>
+                            <div id="scene-items-list" class="mb-2">
+                                <!-- 物品列表將在這裡顯示 -->
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="scene-item-input" placeholder="輸入物品名稱">
+                                <button class="btn btn-outline-secondary" type="button" id="btn-add-item">
+                                    <i class="fas fa-plus"></i> 添加
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btn-save-scene">儲存場景</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 載入JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

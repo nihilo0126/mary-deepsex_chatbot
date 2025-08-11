@@ -1,0 +1,48 @@
+# DeepSex TRPG System 依賴包
+# 支持 GPU 加速的 AI 模型推理
+
+# Web 框架
+fastapi==0.88.0
+uvicorn[standard]==0.20.0
+python-multipart==0.0.5
+python-dotenv==1.0.0
+
+# 數據模型和驗證
+pydantic==1.10.2
+sqlalchemy==1.4.41
+aiosqlite==0.21.0
+
+# 模板和文件處理
+jinja2==3.1.2
+aiofiles==22.1.0
+watchfiles==1.1.0
+
+# AI 模型推理 (GPU 加速)
+# 注意: 請根據您的 CUDA 版本選擇對應的 PyTorch 版本
+# CUDA 11.8: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# CUDA 12.1: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# CUDA 12.4: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+torch==2.8.0+cu129
+torchvision==0.23.0+cu129
+
+# llama-cpp-python (GPU 支持)
+# 安裝 GPU 版本: pip install llama-cpp-python --force-reinstall --index-url https://jllllll.github.io/llama-cpp-python-cuBLAS-wheels/AVX2/cu118
+llama-cpp-python==0.3.15
+
+# 其他 AI 相關
+transformers==4.55.0
+pillow==11.0.0
+
+# 工具和工具包
+requests==2.32.4
+pyyaml==6.0.2
+regex==2025.7.34
+safetensors==0.6.2
+tqdm==4.67.1
+diskcache==5.6.3
+filelock==3.18.0
+fsspec==2025.7.0
+
+# GPU 配置和監控 (可選)
+# nvidia-ml-py3  # GPU 監控 (pip install nvidia-ml-py3)
+# pynvml         # NVIDIA 管理庫 (pip install pynvml)

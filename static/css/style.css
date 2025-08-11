@@ -1,0 +1,1155 @@
+/* TRPG 系統樣式 */
+body {
+    background-color: #f8f9fa;
+}
+
+.main-container {
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+/* 側邊欄樣式 */
+.sidebar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h4 {
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 會話列表樣式 */
+.list-group-item {
+    border: none;
+    border-radius: 10px !important;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.list-group-item.active {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* 角色卡片樣式 */
+.character-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-left: 4px solid #007bff;
+}
+
+.character-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.character-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.character-class {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 3px;
+}
+
+.character-level {
+    color: #007bff;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+/* 場景資訊樣式 */
+.scene-info {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #28a745;
+}
+
+.scene-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.scene-description {
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.scene-details {
+    font-size: 0.9em;
+    color: #888;
+}
+
+.scene-details div {
+    margin-bottom: 3px;
+}
+
+/* 聊天區域樣式 */
+.chat-messages {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.chat-message {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.chat-message.user {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-message.ai {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    margin-right: auto;
+    border-bottom-left-radius: 5px;
+}
+
+.message-header {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.message-content {
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.message-time {
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+/* 建議動作樣式 */
+.suggested-actions {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.suggested-actions .text-muted {
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.action-buttons .btn {
+    font-size: 0.8em;
+    padding: 4px 8px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+}
+
+/* 記憶摘要樣式 */
+.summary-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #ffc107;
+}
+
+.summary-header {
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.summary-content {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.summary-meta {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* 聊天輸入區域樣式 */
+.chat-input {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input .input-group {
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input .form-control {
+    border: none;
+    padding: 12px 20px;
+    font-size: 1em;
+}
+
+.chat-input .form-control:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.chat-input .btn {
+    border-radius: 0 25px 25px 0;
+    padding: 12px 25px;
+    font-weight: 600;
+    border: none;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.chat-input .btn:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-1px);
+}
+
+/* 模態框樣式 */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    border-bottom: none;
+}
+
+.modal-title {
+    color: white;
+    font-weight: 600;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* 按鈕樣式 */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 載入動畫 */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 淡入動畫 */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .sidebar {
+        margin-bottom: 20px;
+    }
+    
+    .chat-message {
+        max-width: 90%;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}
+
+/* 滾動條樣式 */
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 深色主題樣式 */
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-card: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #e0e0e0;
+    --text-muted: #b0b0b0;
+    --border-color: #404040;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 深色主題下的背景設置 */
+[data-theme="dark"] {
+    background-color: #000000 !important;
+}
+
+[data-theme="dark"] body {
+    background-color: #000000 !important;
+}
+
+[data-theme="dark"] .main-container {
+    background-color: #000000 !important;
+}
+
+[data-theme="dark"] .sidebar {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #333333 !important;
+}
+
+[data-theme="dark"] .navbar-brand {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .navbar-nav .nav-link {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .navbar-nav .nav-link:hover {
+    color: #007bff !important;
+}
+
+/* 深色主題下的卡片和面板背景 */
+[data-theme="dark"] .card {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .list-group-item {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .list-group-item.active {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+}
+
+[data-theme="dark"] .list-group-item:hover {
+    background-color: #2a2a2a !important;
+}
+
+/* 深色主題下的表單元素 */
+[data-theme="dark"] .form-control {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-control:focus {
+    background-color: #1a1a1a !important;
+    border-color: #007bff !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+[data-theme="dark"] .form-select {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .form-select:focus {
+    background-color: #1a1a1a !important;
+    border-color: #007bff !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+[data-theme="dark"] .form-label {
+    color: var(--text-primary) !important;
+}
+
+/* 深色主題下的按鈕樣式 */
+[data-theme="dark"] .btn-outline-light {
+    color: var(--text-primary) !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .btn-outline-light:hover {
+    background-color: #2a2a2a !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .btn-secondary {
+    background-color: #333333 !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background-color: #444444 !important;
+    border-color: #444444 !important;
+}
+
+/* 深色主題下的聊天區域 */
+[data-theme="dark"] .chat-messages {
+    background-color: #1a1a1a !important;
+}
+
+[data-theme="dark"] .chat-input {
+    background-color: #1a1a1a !important;
+}
+
+[data-theme="dark"] .chat-message {
+    background-color: #2a2a2a !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .chat-message.user {
+    background-color: #1a1a1a !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .chat-message.ai {
+    background-color: #2a2a2a !important;
+    color: var(--text-primary) !important;
+}
+
+/* 深色主題下的建議動作 */
+[data-theme="dark"] .suggested-actions {
+    background-color: #1a1a1a !important;
+    color: var(--text-primary) !important;
+}
+
+/* 深色主題下的輸入框組 */
+[data-theme="dark"] .input-group-text {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+/* 深色主題下的滾動條 */
+[data-theme="dark"] .chat-messages::-webkit-scrollbar-track {
+    background: #1a1a1a !important;
+}
+
+[data-theme="dark"] .chat-messages::-webkit-scrollbar-thumb {
+    background: #333333 !important;
+}
+
+[data-theme="dark"] .chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #444444 !important;
+}
+
+/* 深色主題下的特殊樣式 */
+[data-theme="dark"] .summary-card {
+    background-color: #1a1a1a !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .modal-title {
+    color: var(--text-primary) !important;
+}
+
+/* 深色主題下的角色卡片樣式 */
+[data-theme="dark"] .character-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+    color: var(--text-primary) !important;
+    border-left-color: #007bff !important;
+}
+
+[data-theme="dark"] .character-name {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .character-class {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .character-level {
+    color: #007bff !important;
+}
+
+/* 深色主題下的場景資訊樣式 */
+[data-theme="dark"] .scene-info {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+    color: var(--text-primary) !important;
+    border-left-color: #28a745 !important;
+}
+
+[data-theme="dark"] .scene-name {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .scene-description {
+    color: var(--text-secondary) !important;
+}
+
+/* 深色主題下的模態框樣式 */
+[data-theme="dark"] .modal-content {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .modal-header {
+    background-color: #2a2a2a !important;
+    border-bottom-color: #333333 !important;
+}
+
+[data-theme="dark"] .modal-footer {
+    background-color: #2a2a2a !important;
+    border-top-color: #333333 !important;
+}
+
+[data-theme="dark"] .modal-body {
+    background-color: #1a1a1a !important;
+}
+
+/* 深色主題下的關閉按鈕 */
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* 深色主題下的文字顏色 */
+[data-theme="dark"] .text-muted {
+    color: #cccccc !important;
+}
+
+[data-theme="dark"] .text-success {
+    color: #28a745 !important;
+}
+
+[data-theme="dark"] .text-danger {
+    color: #dc3545 !important;
+}
+
+[data-theme="dark"] .text-warning {
+    color: #ffc107 !important;
+}
+
+[data-theme="dark"] .text-info {
+    color: #17a2b8 !important;
+}
+
+[data-theme="dark"] .text-primary {
+    color: #007bff !important;
+}
+
+[data-theme="dark"] .text-secondary {
+    color: #cccccc !important;
+}
+
+/* 深色主題下的標題和文字 */
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] p {
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] span {
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] div {
+    color: #e0e0e0 !important;
+}
+
+/* 深色主題下的標籤和描述文字 */
+[data-theme="dark"] label {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] small {
+    color: #cccccc !important;
+}
+
+[data-theme="dark"] .text-center {
+    color: #e0e0e0 !important;
+}
+
+/* 深色主題下的按鈕文字 */
+[data-theme="dark"] .btn {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-outline-light {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-outline-light:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+[data-theme="dark"] .btn-secondary {
+    background-color: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background-color: #5a6268 !important;
+    border-color: #545b62 !important;
+}
+
+/* 深色主題下的下拉選單 */
+[data-theme="dark"] .dropdown-menu {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* 深色主題下的工具提示 */
+[data-theme="dark"] .tooltip-inner {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: #2a2a2a !important;
+}
+
+/* 深色主題下的進度條 */
+[data-theme="dark"] .progress {
+    background-color: #404040 !important;
+}
+
+[data-theme="dark"] .progress-bar {
+    background-color: #007bff !important;
+}
+
+/* 深色主題下的警告框 */
+[data-theme="dark"] .alert {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .alert-success {
+    background-color: #1e4a1e !important;
+    border-color: #28a745 !important;
+    color: #d4edda !important;
+}
+
+[data-theme="dark"] .alert-danger {
+    background-color: #4a1e1e !important;
+    border-color: #dc3545 !important;
+    color: #f8d7da !important;
+}
+
+[data-theme="dark"] .alert-warning {
+    background-color: #4a3a1e !important;
+    border-color: #ffc107 !important;
+    color: #fff3cd !important;
+}
+
+[data-theme="dark"] .alert-info {
+    background-color: #1e3a4a !important;
+    border-color: #17a2b8 !important;
+    color: #d1ecf1 !important;
+}
+
+/* 深色主題下的表格 */
+[data-theme="dark"] .table {
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .table th {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .table td {
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #1a1a1a !important;
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+    background-color: #404040 !important;
+}
+
+/* 深色主題下的分頁 */
+[data-theme="dark"] .page-link {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .page-link:hover {
+    background-color: #404040 !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .page-item.disabled .page-link {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+    color: #666666 !important;
+}
+
+/* 深色主題下的徽章 */
+[data-theme="dark"] .badge {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .badge-secondary {
+    background-color: #6c757d !important;
+}
+
+[data-theme="dark"] .badge-light {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+/* 深色主題下的卡片標題 */
+[data-theme="dark"] .card-title {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .card-subtitle {
+    color: #cccccc !important;
+}
+
+[data-theme="dark"] .card-text {
+    color: #e0e0e0 !important;
+}
+
+/* 深色主題下的列表組 */
+[data-theme="dark"] .list-group-item {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .list-group-item-action:hover {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .list-group-item-action:active {
+    background-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+/* 深色主題下的導航標籤 */
+[data-theme="dark"] .nav-tabs {
+    border-bottom-color: #333333 !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+    color: #e0e0e0 !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link:hover {
+    border-color: #404040 #404040 #333333 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link.active {
+    background-color: #2a2a2a !important;
+    border-color: #333333 #333333 #2a2a2a !important;
+    color: #ffffff !important;
+}
+
+/* 深色主題下的手風琴 */
+[data-theme="dark"] .accordion-item {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .accordion-button {
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+}
+
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+    background-color: #404040 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .accordion-button::after {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* 深色主題下的輪播 */
+[data-theme="dark"] .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .carousel-indicators li {
+    background-color: #666666 !important;
+}
+
+[data-theme="dark"] .carousel-indicators .active {
+    background-color: #ffffff !important;
+}
+
+/* 深色主題下的自定義滾動條 */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #1a1a1a !important;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #404040 !important;
+    border-radius: 6px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #555555 !important;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-corner {
+    background: #1a1a1a !important;
+}
+
+/* 深色主題下的選擇文字 */
+[data-theme="dark"] ::selection {
+    background-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] ::-moz-selection {
+    background-color: #007bff !important;
+    color: #ffffff !important;
+}
+
+/* 場景管理樣式 */
+.scene-info {
+    padding: 0;
+}
+
+.scene-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.scene-name {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.scene-description {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.scene-detail-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: var(--bg-secondary);
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-color);
+}
+
+.scene-detail-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.scene-npcs,
+.scene-items {
+    padding: 1rem;
+    background-color: var(--bg-secondary);
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-color);
+}
+
+.scene-actions {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* 深色主題下的場景樣式 */
+[data-theme="dark"] .scene-detail-item {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .scene-npcs,
+[data-theme="dark"] .scene-items {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+[data-theme="dark"] .scene-header {
+    border-bottom-color: #333333 !important;
+}
+
+[data-theme="dark"] .scene-actions {
+    border-top-color: #333333 !important;
+}
+
+/* NPC和物品輸入組樣式 */
+.scene-npcs-list,
+.scene-items-list {
+    min-height: 40px;
+    padding: 0.5rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+}
+
+[data-theme="dark"] .scene-npcs-list,
+[data-theme="dark"] .scene-items-list {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+/* 徽章樣式優化 */
+.badge {
+    font-size: 0.875em;
+    padding: 0.375rem 0.75rem;
+}
+
+.badge.bg-primary {
+    background-color: #007bff !important;
+}
+
+.badge.bg-success {
+    background-color: #28a745 !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+/* 場景編輯表單優化 */
+#editSceneModal .form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#editSceneModal .form-control,
+#editSceneModal .form-select {
+    border-color: var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+#editSceneModal .form-control:focus,
+#editSceneModal .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+[data-theme="dark"] #editSceneModal .form-control,
+[data-theme="dark"] #editSceneModal .form-select {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] #editSceneModal .form-control:focus,
+[data-theme="dark"] #editSceneModal .form-select:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* 場景預覽模態框樣式 */
+.scene-preview .scene-header h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.scene-preview .scene-header .lead {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.scene-preview .scene-detail-item h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.scene-preview .scene-detail-item p {
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.scene-preview .scene-npcs h6,
+.scene-preview .scene-items h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.scene-preview .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+.scene-preview .scene-meta {
+    background-color: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-color);
+}
+
+/* 深色主題下的場景預覽樣式 */
+[data-theme="dark"] .scene-preview .scene-meta {
+    background-color: #2a2a2a !important;
+    border-color: #333333 !important;
+}
+
+/* 場景操作按鈕組樣式優化 */
+.btn-group .btn {
+    border-radius: 0.375rem !important;
+    margin-right: 0.25rem;
+}
+
+.btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+/* 場景列表項的懸停效果 */
+.list-group-item:hover {
+    background-color: var(--bg-hover);
+    transition: background-color 0.2s ease;
+}
+
+[data-theme="dark"] .list-group-item:hover {
+    background-color: #3a3a3a !important;
+}
+
+/* 活動場景的強調效果 */
+.list-group-item.active {
+    border-width: 2px;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* 場景統計信息的樣式 */
+.scene-stats {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+}
+
+[data-theme="dark"] .scene-stats {
+    background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%) !important;
+    border-color: #444444 !important;
+}
