@@ -282,3 +282,6 @@ tail -f logs/error.log
 ---
 
 **注意**：本專案僅供學習和研究使用，請遵守相關法律法規和道德準則。
+
+特別感謝 :https://huggingface.co/collections/ValueFX9507/tifa-deepsexv2-mgrpo-67b0f0e99d15e90f2cfed096
+
